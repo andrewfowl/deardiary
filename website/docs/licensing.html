@@ -54,7 +54,7 @@
       <tr><td>Features</td><td colspan="2">Identical — everything included</td></tr>
       <tr><td>Updates</td><td>Forever</td><td>While active</td></tr>
       <tr><td>Devices</td><td colspan="2">2 of your own PCs</td></tr>
-      <tr><td>Expiry</td><td>Never</td><td>366 days per key; renewal issues a fresh key</td></tr>
+      <tr><td>Expiry</td><td>Never</td><td>End of the paid year + 7 days; renewal issues a fresh key</td></tr>
     </table>
 
     <h2>Buying &amp; activating</h2>
@@ -66,7 +66,7 @@
     <p>Activation is <strong>offline</strong> — the key is a cryptographically signed statement of your purchase, verified locally. No license server needs to be reachable for the app to run.</p>
 
     <h2>Annual renewals</h2>
-    <p>Each annual key is valid for 366 days. When your subscription renews, a fresh key is issued — check your renewal receipt, or write to support. The app shows a renewal reminder during the last two weeks.</p>
+    <p>Each annual key is valid until the end of the year you paid for, plus a 7-day grace period. After your subscription renews, open the activation page you landed on after checkout again (bookmark it) and it shows a fresh key with the new date, or write to support. The app shows a renewal reminder during the last two weeks.</p>
 
     <h2>Moving to a new PC</h2>
     <p>Install DearDiary and paste the same key. Licenses cover two of your own machines. Your journal itself can be moved by copying <code>%APPDATA%\DearDiary\deardiary.db</code>.</p>
@@ -78,7 +78,7 @@
     </ul>
 
     <h2>For self-hosters</h2>
-    <p>The app is MIT-licensed and the entire licensing stack is in the repo (<code>server/</code> — a small Cloudflare Worker + Stripe webhooks, and <code>scripts/issue-license.mjs</code> for manual issuance). Selling it as your own product requires generating your own signing keypair; see <code>server/README.md</code>.</p>
+    <p>The app is MIT-licensed and the entire licensing stack is in the repo (<code>api/</code> — Vercel functions that create Stripe Checkout sessions and sign keys from completed ones, and <code>scripts/issue-license.mjs</code> for manual issuance). Selling it as your own product requires generating your own signing keypair; see <code>server/README.md</code>.</p>
   </article>
 </main>
 

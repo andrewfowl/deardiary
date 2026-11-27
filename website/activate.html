@@ -48,9 +48,6 @@
 </main>
 
 <script>
-  // Set this to your deployed licensing worker (see server/README.md).
-  const LICENSE_API = 'https://license.deardiary.app'
-
   const params = new URLSearchParams(location.search)
   const sessionId = params.get('session_id')
   const $ = (id) => document.getElementById(id)
@@ -78,8 +75,15 @@
       return
     }
     try {
-      const res = await fetch(`${LICENSE_API}/license?session_id=${encodeURIComponent(sessionId)}`)
-      if (res.ok) {
+      const res = await fetch(`/api/license?session_id=${encodeURIComponent(sessionId)}`)
+      if (res.status >= 400 && res.status < 500) {
+        const { message } = await res.json().catch(() => ({}))
+        stopSpinner('Something is off')
+        $('title').textContent = "We couldn't find that license"
+        supportMessage(`${message ?? 'This checkout could not be verified.'} If you paid, email your receipt to`)
+        return
+      }
+      if (res.status === 200) {
         const { key, email, plan } = await res.json()
         stopSpinner('Payment received')
         $('title').textContent = plan === 'lifetime' ? 'Your lifetime license is ready' : 'Your annual license is ready'

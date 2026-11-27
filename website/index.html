@@ -319,15 +319,22 @@
           <h3 class="price-name"><span class="tag">Most chosen</span>Lifetime</h3>
           <span class="price-amount">$49 <span>once</span></span>
           <p class="price-desc">Pay once, keep it forever. All future updates, two of your own PCs, 14-day refund guarantee.</p>
-          <a class="btn" data-checkout="lifetime" href="download.html">Buy lifetime</a>
+          <form class="checkout-form" method="post" action="/api/checkout" data-checkout>
+            <input type="hidden" name="plan" value="lifetime" />
+            <button class="btn" type="submit">Buy lifetime</button>
+          </form>
         </li>
         <li class="price-row">
           <h3 class="price-name">Annual</h3>
           <span class="price-amount">$19 <span>/ year</span></span>
           <p class="price-desc">Lower upfront, cancel anytime. Recording pauses if you lapse; your history stays yours.</p>
-          <a class="btn ghost" data-checkout="annual" href="download.html">Subscribe yearly</a>
+          <form class="checkout-form" method="post" action="/api/checkout" data-checkout>
+            <input type="hidden" name="plan" value="annual" />
+            <button class="btn ghost" type="submit">Subscribe yearly</button>
+          </form>
         </li>
       </ul>
+      <p class="checkout-notice" id="checkout-notice" role="status" hidden></p>
       <p class="footnote">License keys arrive right after checkout and activate offline: paste into Settings &rarr; License. AI usage is billed by your provider; Gemini's free tier and Ollama cost nothing. Secure checkout by Stripe.</p>
     </div>
   </section>

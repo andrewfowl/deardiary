@@ -869,6 +869,34 @@ figure.shot figcaption b {
   margin: 0;
 }
 
+.checkout-form {
+  margin: 0;
+}
+
+.checkout-form .btn {
+  cursor: pointer;
+  font: inherit;
+}
+
+.checkout-form .btn:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.checkout-notice {
+  font-family: var(--sans);
+  font-size: 14.5px;
+  color: var(--ink);
+  margin: 20px 0 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--rule-strong);
+  background: var(--paper-bright);
+}
+
+.checkout-notice[data-tone='error'] {
+  border-left-color: var(--margin-red);
+}
+
 .footnote {
   font-family: var(--sans);
   font-size: 13.5px;
@@ -1451,9 +1479,14 @@ footer.site a:hover {
     grid-column: 1 / -1;
   }
 
-  .price-row .btn {
-    grid-column: 1 / -1;
-    justify-content: center;
+  .price-row .btn,
+  .price-row .checkout-form {
+  grid-column: 1 / -1;
+  justify-content: center;
+  }
+
+  .price-row .checkout-form .btn {
+  width: 100%;
   }
 
   .privacy-grid {
